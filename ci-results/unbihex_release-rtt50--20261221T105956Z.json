@@ -1,0 +1,228 @@
+{
+  "ts": "2026-12-21T10:59:11+00:00",
+  "scenario": "unbihex_release",
+  "rtt_ms": 50,
+  "kernel": "6.8.0-155-generic",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2698B v3 @ 2.00GHz",
+  "nproc": 6,
+  "sysctl": {
+    "net.ipv4.tcp_rmem": "4096\t131072\t6291456",
+    "net.core.rmem_max": "212992",
+    "net.core.wmem_max": "212992"
+  },
+  "netem": {
+    "one_way_ms": 25,
+    "limit": 20000,
+    "ports": [
+      18443,
+      18444,
+      18453,
+      18463,
+      18473
+    ]
+  },
+  "scenario_procs": {
+    "server": 91370,
+    "client": 91377
+  },
+  "inputs": {
+    "xray": {
+      "path": "/opt/actions-runner/_work/xray-bench/xray-bench/cache/xray/xray",
+      "sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+      "version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)",
+      "git": {
+        "commit": "0e8171baba0b52142bb575219ee9bec267876f8a",
+        "branch": "master",
+        "dirty": false
+      }
+    },
+    "singbox": {
+      "path": "/opt/actions-runner/_work/xray-bench/xray-bench/cache/sing-box/sing-box",
+      "sha256": "ad30edb02d7341fdadc7ec9d84e4a31206a001c6a6f99347bac3c3d1a18de39a",
+      "version": "sing-box version 1.14.10",
+      "git": {
+        "commit": "0e8171baba0b52142bb575219ee9bec267876f8a",
+        "branch": "master",
+        "dirty": false
+      }
+    },
+    "unbihex-server": {
+      "path": "/opt/actions-runner/_work/xray-bench/xray-bench/cache/unbihex-server/test_server",
+      "sha256": "a9fe30146425b4f6bdc7d5fd0c6187de49e4bda7ce64a346bd8c25a6ad542ccb",
+      "version": "test_server 0.0.3 (engine 0.1.14) (linux/x86_64)",
+      "git": {
+        "commit": "0e8171baba0b52142bb575219ee9bec267876f8a",
+        "branch": "master",
+        "dirty": false
+      }
+    },
+    "unbihex-cli": {
+      "path": "/opt/actions-runner/_work/xray-bench/xray-bench/cache/unbihex-cli/unbihex-cli",
+      "sha256": "bbb548252bc21d2ab5fcf0c92e7c4f7228d4dd47517163f53b41d30bf404aca6",
+      "version": "unbihex-cli 0.2.16 (engine 0.1.14)",
+      "git": {
+        "commit": "0e8171baba0b52142bb575219ee9bec267876f8a",
+        "branch": "master",
+        "dirty": false
+      }
+    }
+  },
+  "label": "",
+  "link": {
+    "profile": "wan",
+    "one_way_ms": 25,
+    "jitter_ms": 2,
+    "loss_pct": 0.1,
+    "rate_mbit": 0.0,
+    "mtu": 1500,
+    "gso": "off"
+  },
+  "metrics": {
+    "down1_cpu": {
+      "server_ms": 640,
+      "client_ms": 1100,
+      "mib": 192,
+      "server_ms_per_mib": 3.33,
+      "client_ms_per_mib": 5.73
+    },
+    "down1": {
+      "event": "summary",
+      "mode": "down",
+      "median_mbps": 41.257,
+      "min_mbps": 4.734,
+      "max_mbps": 42.607,
+      "runs": 3,
+      "sys": {
+        "cpu": {
+          "busy_ms": 3270,
+          "user_ms": 880,
+          "system_ms": 1260,
+          "softirq_ms": 1120,
+          "irq_ms": 0,
+          "nproc": 6
+        },
+        "ram": {
+          "mem_total_kb": 4008412,
+          "mem_available_before_kb": 3348252,
+          "mem_available_after_kb": 3346820,
+          "used_kb": 661592,
+          "available_min_kb": 3342024
+        },
+        "engine_rss_kb": {
+          "server": {
+            "hwm_kb": 7936,
+            "rss_kb": 7936,
+            "rss_max_kb": 7940
+          },
+          "client": {
+            "hwm_kb": 10164,
+            "rss_kb": 10048,
+            "rss_max_kb": 10204
+          }
+        }
+      },
+      "evidence": {
+        "qdisc": {
+          "dropped": 112,
+          "overlimits": 0,
+          "requeues": 0,
+          "packets": 703584,
+          "bytes": 890831759,
+          "drop_rate_pct": 0.02,
+          "backlog_max": 2123254,
+          "qdisc_total": {
+            "dropped": 208,
+            "overlimits": 0,
+            "requeues": 0,
+            "packets": 951770,
+            "bytes": 1187372834,
+            "backlog": 75908,
+            "drop_rate_pct": 0.02
+          },
+          "qdisc_raw": "qdisc prio 1: root refcnt 2 bands 4 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n Sent 889291322 bytes 687437 pkt (dropped 104, overlimits 0 requeues 0) \n backlog 75908b 68p requeues 0\nqdisc netem 30: parent 1:3 limit 20000 delay 25ms  2ms loss 0.1%\n Sent 292568592 bytes 194704 pkt (dropped 34, overlimits 0 requeues 0) \n backlog 72672b 26p requeues 0\nqdisc netem 20: parent 1:2 limit 20000 delay 25ms  2ms loss 0.1%\n Sent 5512920 bytes 69629 pkt (dropped 70, overlimits 0 requeues 0) \n backlog 3236b 42p requeues 0"
+        },
+        "sock": {
+          "sockets": 1,
+          "retrans": 47,
+          "rtt_ms_last": 50.368,
+          "cwnd_last": 95,
+          "sock_raw": "ESTAB      0       2945232              127.0.0.1:18473              127.0.0.1:41208\n\t cubic wscale:7,7 rto:251 rtt:50.368/0.639 ato:40 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:95 ssthresh:29 bytes_sent:67426700 bytes_retrans:141904 bytes_acked:67144340 bytes_received:1650 segs_out:46605 segs_in:21198 data_segs_out:46573 data_segs_in:5 send 21848793bps lastrcv:14036 pacing_rate 26218544bps delivery_rate 21307592bps delivered:45824 busy:14087ms rwnd_limited:85ms(0.6%) unacked:97 retrans:0/98 sacked:2 reordering:300 reord_seen:4851 rcv_space:14480 rcv_ssthresh:69880 notsent:2804776 minrtt:46.114 rcv_ooopack:1 snd_wnd:3752448"
+        }
+      }
+    },
+    "ttfb": {
+      "event": "summary",
+      "median_ms": 167.508,
+      "p95_ms": 230.122,
+      "runs": 30,
+      "errors": 0,
+      "sys": {
+        "cpu": {
+          "busy_ms": 370,
+          "user_ms": 150,
+          "system_ms": 190,
+          "softirq_ms": 30,
+          "irq_ms": 0,
+          "nproc": 6
+        },
+        "ram": {
+          "mem_total_kb": 4008412,
+          "mem_available_before_kb": 3346820,
+          "mem_available_after_kb": 3353036,
+          "used_kb": 655376,
+          "available_min_kb": 3345316
+        },
+        "engine_rss_kb": {
+          "server": {
+            "hwm_kb": 7868,
+            "rss_kb": 7868,
+            "rss_max_kb": 7936
+          },
+          "client": {
+            "hwm_kb": 10164,
+            "rss_kb": 10016,
+            "rss_max_kb": 10024
+          }
+        }
+      },
+      "evidence": {
+        "qdisc": {
+          "dropped": 6,
+          "overlimits": 0,
+          "requeues": 0,
+          "packets": 3009,
+          "bytes": 676934,
+          "drop_rate_pct": 0.2,
+          "backlog_max": 67292,
+          "qdisc_total": {
+            "dropped": 214,
+            "overlimits": 0,
+            "requeues": 0,
+            "packets": 954813,
+            "bytes": 1188086860,
+            "backlog": 156,
+            "drop_rate_pct": 0.02
+          },
+          "qdisc_raw": "qdisc prio 1: root refcnt 2 bands 4 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n Sent 889721834 bytes 689526 pkt (dropped 107, overlimits 0 requeues 0) \n backlog 156b 2p requeues 0\nqdisc netem 30: parent 1:3 limit 20000 delay 25ms  2ms loss 0.1%\n Sent 292768410 bytes 195150 pkt (dropped 36, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 20: parent 1:2 limit 20000 delay 25ms  2ms loss 0.1%\n Sent 5596616 bytes 70137 pkt (dropped 71, overlimits 0 requeues 0) \n backlog 156b 2p requeues 0"
+        },
+        "sock": {
+          "sockets": 1,
+          "retrans": 0,
+          "rtt_ms_last": 48.317,
+          "cwnd_last": 10,
+          "sock_raw": "ESTAB      0      25                  127.0.0.1:18473              127.0.0.1:44610\n\t cubic wscale:7,7 rto:249 rtt:48.317/18.511 ato:40 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:10 bytes_sent:802 bytes_acked:777 bytes_received:1650 segs_out:7 segs_in:8 data_segs_out:2 data_segs_in:5 send 2397500bps lastsnd:31 lastrcv:31 lastack:31 pacing_rate 4794912bps delivery_rate 245616bps delivered:2 app_limited busy:78ms unacked:1 rcv_rtt:49 rcv_space:14480 rcv_ssthresh:69880 minrtt:47.162 rcv_ooopack:1 snd_wnd:63488        "
+        }
+      }
+    }
+  },
+  "machine": {
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2698B v3 @ 2.00GHz",
+    "nproc": 6,
+    "mem_total_kb": 4008412,
+    "mem_available_kb_at_start": 3339104
+  },
+  "valid": false,
+  "invalid_reasons": [
+    "down1 spread 0.92 > 0.6"
+  ]
+}
